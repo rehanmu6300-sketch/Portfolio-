@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Calculator</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+.calculator{
+width:340px;
+padding:20px;
+border-radius:25px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(18px);
+box-shadow:0 8px 32px rgba(0,0,0,0.35);
+}
+
+#display{
+width:100%;
+height:70px;
+border:none;
+outline:none;
+padding:15px;
+font-size:30px;
+text-align:right;
+border-radius:15px;
+margin-bottom:18px;
+background:rgba(255,255,255,0.12);
+color:#fff;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+
+button{
+height:65px;
+border:none;
+border-radius:18px;
+font-size:24px;
+cursor:pointer;
+color:#fff;
+background:rgba(255,255,255,0.08);
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:rgba(255,255,255,0.18);
+}
+
+.operator{
+background:#ff9500;
+}
+
+.equal{
+background:#00c853;
+grid-column:span 2;
+}
+
+.zero{
+grid-column:span 2;
+}
+
+@media(max-width:400px){
+.calculator{
+width:95%;
+}
+button{
+height:58px;
+font-size:22px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+<button onclick="clearDisplay()">C</button>
+<button onclick="del()">⌫</button>
+<button class="operator" onclick="append('%')">%</button>
+<button class="operator" onclick="append('/')">÷</button>
+
+<button onclick="append('7')">7</button>
+<button onclick="append('8')">8</button>
+<button onclick="append('9')">9</button>
+<button class="operator" onclick="append('*')">×</button>
+
+<button onclick="append('4')">4</button>
+<button onclick="append('5')">5</button>
+<button onclick="append('6')">6</button>
+<button class="operator" onclick="append('-')">−</button>
+
+<button onclick="append('1')">1</button>
+<button onclick="append('2')">2</button>
+<button onclick="append('3')">3</button>
+<button class="operator" onclick="append('+')">+</button>
+
+<button class="zero" onclick="append('0')">0</button>
+<button onclick="append('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+</div>
+</div>
+
+<script>
+let display=document.getElementById("display");
+
+function append(value){
+display.value+=value;
+}
+
+function clearDisplay(){
+display.value="";
+}
+
+function del(){
+display.value=display.value.slice(0,-1);
+}
+
+function calculate(){
+try{
+display.value=eval(display.value);
+}
+catch{
+display.value="Error";
+}
+}
+</script>
+
+</body>
+</html>>
